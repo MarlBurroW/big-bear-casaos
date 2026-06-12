@@ -1,0 +1,59 @@
+# Configuration for hivekeep setup
+
+# Name of the big-bear-hivekeep application
+name: big-bear-hivekeep
+# Service definitions for the big-bear-hivekeep application
+services:
+  # Service name: app
+  # The `app` service definition
+  app:
+    # Name of the container
+    container_name: big-bear-hivekeep
+    # Image to be used for the container
+    image: ghcr.io/marlburrow/hivekeep:1.3.0
+    # Container restart policy
+    restart: unless-stopped
+    # Volumes to be mounted to the container
+    volumes:
+      # Persist all Hivekeep state (SQLite database, encrypted vault, agent workspaces)
+      - /DATA/AppData/$AppID/data:/app/data
+    # Ports mapping between host and container
+    ports:
+      # Mapping port 3000 of the host to port 3000 of the container
+      - "3000:3000"
+    x-casaos:
+      volumes:
+        - container: /app/data
+          description:
+            en_us: 'Container Path: /app/data (database, vault, agent workspaces)'
+      ports:
+        - container: "3000"
+          description:
+            en_us: 'Container Port: 3000'
+x-casaos:
+  # Supported CPU architectures for this application
+  architectures:
+    - amd64
+  # Main service for this application
+  main: app
+  # Detailed description for the application
+  description:
+    en_us: Hivekeep is a self-hosted platform of autonomous, persistent personal AI agents. Run a team of specialized agents on your own server, each with its own identity, expertise, memory and tools. Agents collaborate with each other, remember everything across one continuous session, and extend the platform themselves by writing custom tools, mini-apps and plugins. Built-in channels include Telegram, WhatsApp, Slack, Discord, Signal and Matrix. Single container with Bun and SQLite, secrets stored in an AES-256-GCM encrypted vault. Bring your own AI provider key (Anthropic, OpenAI, Gemini, OpenRouter and more); the built-in setup agent walks you through the first run.
+  # Brief tagline for the application
+  tagline:
+    en_us: Your self-hosted team of AI agents
+  # Developer's information
+  developer: MarlBurroW
+  # Author of this particular configuration
+  author: BigBearTechWorld
+  # Icon URL for the application
+  icon: https://cdn.jsdelivr.net/gh/MarlBurroW/unraid-templates@main/icon.svg
+  # Thumbnail image for the application (if any)
+  thumbnail: ""
+  # Title for the application
+  title:
+    en_us: Hivekeep
+  # Category under which the application falls
+  category: BigBearCasaOS
+  # Default port mapping for the application
+  port_map: "3000"
